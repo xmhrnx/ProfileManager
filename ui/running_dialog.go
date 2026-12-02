@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"github.com/xmhrnx/giode"
-	"github.com/xmhrnx/giode/components/dialog"
 
 	"github.com/xmhrnx/profilemanager/internal/engine"
 )
@@ -16,7 +15,7 @@ type RunningDialog struct {
 	shown        bool
 	appID, pid   string
 	err          *engine.RunningError
-	dlg          *dialog.Dialog
+	dlg          *giode.DialogElement
 	cancel, quit *ActionButton
 }
 

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 800" width="1320" height="800"><defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#211A45"/>
+      <stop offset="1" stop-color="#0A0C18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#7C5CFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B69CFF"/>
+      <stop offset="0.55" stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#4C2FD6"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <mask id="hole">
+      <rect x="0" y="0" width="1024" height="1024" fill="#fff"/>
+      <!-- keyhole that is also a person: round head, tapered body -->
+      <circle cx="512" cy="420" r="88" fill="#000"/>
+      <path d="M474 486 L550 486 C 606 548 626 630 626 668 Q626 698 596 698 L428 698 Q398 698 398 668 C 398 630 418 548 474 486 Z" fill="#000"/>
+    </mask>
+  <linearGradient id="panel" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#2A1F5C"/><stop offset="0.55" stop-color="#151230"/><stop offset="1" stop-color="#0A0C18"/></linearGradient></defs><g transform="scale(2)">
+<linearGradient id="light" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#F6F4FF"/><stop offset="1" stop-color="#E4E0FB"/></linearGradient><rect width="660" height="400" fill="url(#light)"/>
+<circle cx="330" cy="-40" r="300" fill="#7C5CFF" opacity="0.08"/>
+<text x="330" y="70" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1B1640">Profile Manager</text>
+<text x="330" y="98" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5B5585">Drag the app to Applications to install it</text>
+<path d="M262 205 L388 205" stroke="#7C5CFF" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+<path d="M382 190 L402 205 L382 220" fill="none" stroke="#7C5CFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="330" y="360" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#8A85AD">Your sign-ins stay encrypted on this Mac.</text>
+</g></svg>

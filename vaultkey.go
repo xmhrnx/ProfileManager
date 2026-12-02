@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/xmhrnx/giode"
+	"github.com/xmhrnx/giode/system/securestore"
 
 	"github.com/xmhrnx/profilemanager/internal/fsutil"
 	"github.com/xmhrnx/profilemanager/internal/vault"
@@ -19,12 +19,12 @@ const keyName = "vault-master-key"
 // remembered, so a credential store that is briefly unavailable (a
 // locked keyring) never makes Profile Manager fall back silently.
 func keySource(dataDir string) vault.KeySource {
-	giode.SecureStore.Service = "com.xmhrnx.profilemanager"
+	securestore.Service = "com.xmhrnx.profilemanager"
 	osStore := vault.FuncKeySource{
 		Label:    "the OS credential store",
-		Get:      func() ([]byte, error) { return giode.SecureStore.Get(keyName) },
-		Set:      func(v []byte) error { return giode.SecureStore.Set(keyName, v) },
-		NotFound: giode.ErrNotFound,
+		Get:      func() ([]byte, error) { return securestore.Get(keyName) },
+		Set:      func(v []byte) error { return securestore.Set(keyName, v) },
+		NotFound: securestore.ErrNotFound,
 	}
 	file := vault.FileKeySource{Path: filepath.Join(dataDir, "vault.key")}
 	marker := filepath.Join(dataDir, "keystore")

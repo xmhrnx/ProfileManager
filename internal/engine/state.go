@@ -35,6 +35,9 @@ type Settings struct {
 	CloseToTray bool `json:"close_to_tray"`
 	// MinimizeToTray hides the window to the tray when it's minimized.
 	MinimizeToTray bool `json:"minimize_to_tray"`
+	// InstallerOptionsApplied is set once the Windows setup program's
+	// choices have been carried out.
+	InstallerOptionsApplied bool `json:"installer_options_applied,omitempty"`
 }
 
 // DefaultSettings are used on first run.

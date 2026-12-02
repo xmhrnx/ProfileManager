@@ -2,9 +2,6 @@ package ui
 
 import (
 	"github.com/xmhrnx/giode"
-	"github.com/xmhrnx/giode/components/dialog"
-	"github.com/xmhrnx/giode/components/segmented"
-	"github.com/xmhrnx/giode/components/toggle"
 
 	"github.com/xmhrnx/profilemanager/internal/engine"
 )
@@ -18,15 +15,15 @@ var (
 type SettingsDialog struct {
 	ui    *UI
 	shown bool
-	dlg   *dialog.Dialog
+	dlg   *giode.DialogElement
 
-	theme    *segmented.Control
-	every    *segmented.Control
-	autoSync *toggle.Switch
-	keychain *toggle.Switch
-	tray     *toggle.Switch
-	minimize *toggle.Switch
-	login    *toggle.Switch
+	theme    *giode.SegmentedElement
+	every    *giode.SegmentedElement
+	autoSync *giode.SwitchElement
+	keychain *giode.SwitchElement
+	tray     *giode.SwitchElement
+	minimize *giode.SwitchElement
+	login    *giode.SwitchElement
 	done     *ActionButton
 	copyDir  *IconButton
 }
@@ -34,7 +31,7 @@ type SettingsDialog struct {
 func newSettingsDialog(u *UI) *SettingsDialog {
 	s := &SettingsDialog{ui: u}
 	set := func(fn func(*engine.Settings)) { u.do(func() error { return u.m.UpdateSettings(fn) }, nil) }
-	sw := func(label string) *toggle.Switch {
+	sw := func(label string) *giode.SwitchElement {
 		return giode.Input.Switch(label, giode.Styles{FontSize: 13, Color: colText})
 	}
 

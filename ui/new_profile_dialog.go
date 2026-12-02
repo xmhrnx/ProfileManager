@@ -6,10 +6,6 @@ import (
 	"strings"
 
 	"github.com/xmhrnx/giode"
-	"github.com/xmhrnx/giode/components/dialog"
-	"github.com/xmhrnx/giode/components/input"
-	"github.com/xmhrnx/giode/components/segmented"
-	"github.com/xmhrnx/giode/components/toggle"
 
 	"github.com/xmhrnx/profilemanager/internal/adapter"
 	"github.com/xmhrnx/profilemanager/internal/engine"
@@ -35,10 +31,10 @@ type NewProfileDialog struct {
 	color string
 	err   string
 
-	dlg       *dialog.Dialog
-	name      *input.Input
-	source    *segmented.Control
-	switchNow *toggle.Switch
+	dlg       *giode.DialogElement
+	name      *giode.InputElement
+	source    *giode.SegmentedElement
+	switchNow *giode.SwitchElement
 	swatches  []*giode.PressableElement
 	cancel    *ActionButton
 	save      *ActionButton

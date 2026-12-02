@@ -9,8 +9,10 @@ profile while the rest of the system stays as it is.
 ![Profile Manager](docs/screenshot-dark.png)
 
 Built with [Giode](https://github.com/xmhrnx/giode) (Go, GPU-rendered, no
-webview) for Windows, macOS and Linux, with a custom window frame and a
-light and dark theme.
+webview) for Windows, macOS and Linux, in a light and a dark theme. The
+window keeps the system's own frame, styled to match: the title bar takes
+the app's colors and theme on Windows 11 and macOS, and on macOS the toolbar
+shares the title bar's row with the traffic lights.
 
 ## How it works
 
@@ -173,6 +175,11 @@ instead of editing it). Pushing a version tag (`git tag v0.1.0 && git push
 for Windows, and `.deb` and `.rpm` packages for Linux, and attaches them to a
 GitHub release. "Run workflow" in the Actions tab builds them without
 releasing. Signing uses the repository's secrets when they're set.
+
+The installers carry the app's branding (`[windows.installer]` and
+`[macos.dmg]` in `giode.toml`; the artwork's sources are in
+`assets/installer/*.svg`). The Windows setup program offers "Start at login",
+which the app applies on its first run.
 
 The data folder is `ProfileManager` in the user's config folder. Set
 `PROFILE_MANAGER_HOME` to use another one.

@@ -2,7 +2,6 @@ package ui
 
 import (
 	"github.com/xmhrnx/giode"
-	"github.com/xmhrnx/giode/components/dialog"
 )
 
 // ConfirmDialog asks before something that can't be undone.
@@ -10,7 +9,7 @@ type ConfirmDialog struct {
 	shown          bool
 	heading, text  string
 	onConfirm      func()
-	dlg            *dialog.Dialog
+	dlg            *giode.DialogElement
 	cancel, accept *ActionButton
 }
 

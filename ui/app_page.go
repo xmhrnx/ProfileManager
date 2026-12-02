@@ -5,9 +5,7 @@ import (
 	"fmt"
 
 	"github.com/xmhrnx/giode"
-	"github.com/xmhrnx/giode/components/menu"
-	"github.com/xmhrnx/giode/components/scroll"
-	"github.com/xmhrnx/giode/components/segmented"
+	"github.com/xmhrnx/giode/system/open"
 
 	"github.com/xmhrnx/profilemanager/internal/adapter"
 	"github.com/xmhrnx/profilemanager/internal/engine"
@@ -17,9 +15,9 @@ import (
 // details of where its sign-in lives.
 type AppPage struct {
 	ui     *UI
-	scroll *scroll.Scroll
+	scroll *giode.ScrollElement
 	header *AppHeader
-	mode   *segmented.Control
+	mode   *giode.SegmentedElement
 	// modeFor is the app the mode control was last set for.
 	modeFor string
 
@@ -28,7 +26,7 @@ type AppPage struct {
 
 	saveNew, keepNew, restore, quit, retry *ActionButton
 
-	menu *menu.Menu
+	menu *giode.MenuElement
 }
 
 func newAppPage(u *UI) *AppPage {
@@ -200,7 +198,7 @@ func (p *AppPage) openAppMenu(v engine.AppView, e giode.ClickEvent) {
 			u.copyText(string(data), "Definition")
 		})
 	if v.App.Website != "" {
-		m.IconItem(menuIcon("info"), "Open documentation", func() { go u.app.OpenURL(context.Background(), v.App.Website) })
+		m.IconItem(menuIcon("info"), "Open documentation", func() { go open.URL(context.Background(), u.app, v.App.Website) })
 	}
 	switch {
 	case v.App.Overridden:

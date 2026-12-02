@@ -31,7 +31,7 @@ func main() {
 		Size:           image.Pt(1240, 800),
 		MinSize:        image.Pt(900, 600),
 		Resizable:      true,
-		Frameless:      true,
+		NativeFrame:    ui.NativeFrame(),
 		Center:         true,
 		Background:     "theme.background",
 		Icon:           iconPNG,
@@ -47,6 +47,9 @@ func main() {
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "Profile Manager:", err)
 		os.Exit(1)
+	}
+	if err := applyInstallerOptions(app, m); err != nil {
+		fmt.Fprintln(os.Stderr, "Profile Manager: applying the installer's options:", err)
 	}
 	ctx, stop := context.WithCancel(context.Background())
 	done := make(chan struct{})

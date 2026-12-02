@@ -2,14 +2,13 @@ package ui
 
 import (
 	"github.com/xmhrnx/giode"
-	"github.com/xmhrnx/giode/components/scroll"
 )
 
 // WelcomePage greets a user with no app selected: what Profile Manager
 // does, and the supported apps to start with.
 type WelcomePage struct {
 	ui     *UI
-	scroll *scroll.Scroll
+	scroll *giode.ScrollElement
 	addApp *ActionButton
 }
 

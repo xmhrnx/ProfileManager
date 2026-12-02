@@ -4,7 +4,6 @@ import (
 	"strings"
 
 	"github.com/xmhrnx/giode"
-	"github.com/xmhrnx/giode/components/scroll"
 
 	"github.com/xmhrnx/profilemanager/internal/engine"
 )
@@ -15,7 +14,7 @@ const sidebarWidth = 276
 // supported app, filtered by the title bar's search field.
 type Sidebar struct {
 	ui      *UI
-	list    *scroll.Scroll
+	list    *giode.ScrollElement
 	addApp  *ActionButton
 	showAll bool
 	more    *giode.PressableElement

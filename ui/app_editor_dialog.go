@@ -5,12 +5,7 @@ import (
 	"strings"
 
 	"github.com/xmhrnx/giode"
-	"github.com/xmhrnx/giode/components/dialog"
-	"github.com/xmhrnx/giode/components/input"
-	"github.com/xmhrnx/giode/components/scroll"
-	"github.com/xmhrnx/giode/components/segmented"
-	"github.com/xmhrnx/giode/components/toggle"
-	props "github.com/xmhrnx/giode/styles/properties"
+	props "github.com/xmhrnx/giode/ui/styles/properties"
 
 	"github.com/xmhrnx/profilemanager/internal/adapter"
 )
@@ -25,15 +20,15 @@ type AppEditorDialog struct {
 	isNew bool
 	err   string
 
-	dlg    *dialog.Dialog
-	tab    *segmented.Control
-	scroll *scroll.Scroll
+	dlg    *giode.DialogElement
+	tab    *giode.SegmentedElement
+	scroll *giode.ScrollElement
 
-	name, id, category, color, glyph, desc, hint *input.Input
-	files, keychain, env, processes              *input.Input
-	nList, nCurrent, nSwitch, nCreate            *input.Input
-	closeFirst                                   *toggle.Switch
-	json                                         *input.Input
+	name, id, category, color, glyph, desc, hint *giode.InputElement
+	files, keychain, env, processes              *giode.InputElement
+	nList, nCurrent, nSwitch, nCreate            *giode.InputElement
+	closeFirst                                   *giode.SwitchElement
+	json                                         *giode.InputElement
 
 	cancel, save *ActionButton
 }
@@ -48,9 +43,9 @@ const exampleJSON = `{
 
 func newAppEditorDialog(u *UI) *AppEditorDialog {
 	d := &AppEditorDialog{ui: u}
-	text := func(ph string) *input.Input { return giode.Input.Text(ph, inputStyles()) }
-	monoText := func(ph string) *input.Input { return giode.Input.Text(ph, monoInputStyles()) }
-	area := func(ph string, lines int) *input.Input {
+	text := func(ph string) *giode.InputElement { return giode.Input.Text(ph, inputStyles()) }
+	monoText := func(ph string) *giode.InputElement { return giode.Input.Text(ph, monoInputStyles()) }
+	area := func(ph string, lines int) *giode.InputElement {
 		return giode.Input.Text(ph, monoInputStyles()).Lines(lines, 8)
 	}
 

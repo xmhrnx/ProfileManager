@@ -11,3 +11,26 @@ ldflags = "-X github.com/xmhrnx/profilemanager/internal/cli.Version={version}"
 
 [ci]
 test = "go vet ./... && go test ./..."
+
+[windows.installer]
+license = "LICENSE"
+welcome_image = "assets/installer/side.png"
+header_image = "assets/installer/header.png"
+welcome_title = "Welcome to Profile Manager"
+welcome_text = "Keep work and personal sign-ins for your command-line tools and apps side by side, and switch between them in one click.\n\nYour saved sign-ins stay encrypted on this computer."
+finish_title = "Profile Manager is ready"
+finish_text = "Find it in the Start menu, or in the notification area once it's running."
+
+[[windows.installer.option]]
+id = "launch-at-login"
+label = "Start Profile Manager in the notification area when I sign in"
+default = true
+
+[macos.dmg]
+background = "assets/installer/dmg-background.png"
+background_2x = "assets/installer/dmg-background@2x.png"
+window_size = [660, 400]
+icon_size = 112
+app_position = [165, 205]
+applications_position = [495, 205]
+

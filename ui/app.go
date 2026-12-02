@@ -14,8 +14,6 @@ import (
 	"time"
 
 	"github.com/xmhrnx/giode"
-	"github.com/xmhrnx/giode/components/input"
-	"github.com/xmhrnx/giode/components/toaster"
 
 	"github.com/xmhrnx/profilemanager/assets"
 	"github.com/xmhrnx/profilemanager/internal/adapter"
@@ -35,10 +33,10 @@ type UI struct {
 	// busy marks profiles being switched to, by app/profile key.
 	busy map[string]bool
 
-	search *input.Input
-	toasts *toaster.Toaster
+	search *giode.InputElement
+	toasts *giode.ToasterElement
 
-	titleBar  *TitleBar
+	toolbar   *Toolbar
 	sidebar   *Sidebar
 	page      *AppPage
 	welcome   *WelcomePage
@@ -66,7 +64,7 @@ func New(app *giode.App, m *engine.Manager) (*UI, error) {
 	u.search = giode.Input.Text("Search apps", inputStyles()).OnChange(func(string) {})
 	u.toasts = giode.Toaster(giode.Styles{BorderRadius: 12}).Placement(giode.ToastBottomEnd).
 		Inset(giode.Inset{Bottom: 36, Right: 8}).Duration(5 * time.Second)
-	u.titleBar = newTitleBar(u)
+	u.toolbar = newToolbar(u)
 	u.sidebar = newSidebar(u)
 	u.page = newAppPage(u)
 	u.welcome = newWelcomePage(u)
@@ -149,12 +147,8 @@ func (u *UI) View() giode.Element {
 	if _, ok := u.view(u.selected); ok {
 		main = u.page
 	}
-	frame := giode.Styles{Width: -1, Height: -1, Background: colBackground}
-	if !u.app.Maximized() {
-		frame.BorderWidth, frame.BorderColor = 1, colBorderStrong
-	}
-	return giode.Stack(frame,
-		u.titleBar,
+	return giode.Stack(giode.Styles{Width: -1, Height: -1, Background: colBackground},
+		u.toolbar,
 		giode.Box(giode.Styles{Width: -1, Height: 1, Background: colBorder}),
 		giode.Row(giode.Styles{Width: -1, FlexGrow: 1, Wrap: giode.WrapNoWrap, Align: giode.AlignStretch},
 			u.sidebar,

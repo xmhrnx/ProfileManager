@@ -4,7 +4,7 @@ import (
 	"strings"
 
 	"github.com/xmhrnx/giode"
-	props "github.com/xmhrnx/giode/styles/properties"
+	props "github.com/xmhrnx/giode/ui/styles/properties"
 )
 
 // appTile is an app's square badge: its letters on a gradient of its
