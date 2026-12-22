@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"github.com/xmhrnx/profilemanager/internal/selfupdate"
 	"image"
 	"os"
 	"path/filepath"
@@ -54,6 +55,7 @@ func main() {
 		view.Start(ctx)
 		close(done)
 	}()
+	defer selfupdate.Config(app).Start().Stop()
 	runErr := app.Run(view.View)
 	// The final sync runs as the background loop ends.
 	stop()

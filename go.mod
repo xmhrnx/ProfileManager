@@ -5,8 +5,11 @@ go 1.26.6
 require (
 	github.com/godbus/dbus/v5 v5.2.4
 	github.com/xmhrnx/giode v1.0.25-alpha.1
+	github.com/xmhrnx/giode/autoupdate v0.0.0-20261222103513-89cf79e36fe4
 	golang.org/x/sys v0.50.0
 )
+
+require golang.org/x/mod v0.32.0 // indirect
 
 require (
 	fyne.io/systray v1.12.2 // indirect
