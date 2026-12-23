@@ -5,6 +5,7 @@ import (
 	"github.com/xmhrnx/giode/components/dialog"
 	"github.com/xmhrnx/giode/components/segmented"
 	"github.com/xmhrnx/giode/components/toggle"
+	"github.com/xmhrnx/profilemanager/internal/selfupdate"
 
 	"github.com/xmhrnx/profilemanager/internal/engine"
 )
@@ -103,6 +104,7 @@ func (s *SettingsDialog) content() giode.Element {
 			field("Check every", "Only changed files are read; tokens refreshed by your tools land in the vault within this time.", s.every),
 			s.keychain),
 		group(s.minimize, s.tray, s.login),
+		selfupdate.Updates.Panel(),
 		field("Vault", "Profiles are sealed with AES-256-GCM; the key is kept in "+s.ui.m.KeyLocation()+".",
 			giode.Row(giode.Styles{Width: -1, Gap: 8, Align: giode.AlignCenter, Padding: giode.Inset{Left: 12, Right: 4, Top: 4, Bottom: 4}, Background: colBackground, BorderRadius: 9, BorderWidth: 1, BorderColor: colBorder, Wrap: giode.WrapNoWrap},
 				giode.Box(giode.Styles{FlexGrow: 1}, txt(s.ui.m.DataDir(), giode.Styles{FontFamily: fontMono, FontSize: 12, TextOverflow: giode.TextOverflowEllipsis})),

@@ -55,8 +55,7 @@ func main() {
 		view.Start(ctx)
 		close(done)
 	}()
-	defer selfupdate.Config(app).Start().Stop()
-	runErr := app.Run(view.View)
+	runErr := selfupdate.Updates.Run(app, view.View)
 	// The final sync runs as the background loop ends.
 	stop()
 	<-done
