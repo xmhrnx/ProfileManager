@@ -5,8 +5,8 @@ go 1.26.6
 require (
 	github.com/godbus/dbus/v5 v5.2.4
 	github.com/xmhrnx/giode v1.0.25-alpha.1
-	github.com/xmhrnx/giode/autoupdate v0.0.0-20261223095212-03ffe4796b3d
-	github.com/xmhrnx/giode/autoupdate/controls/legacy v0.0.0-20261223100111-da501afec5fa
+	github.com/xmhrnx/giode/autoupdate v0.0.0-20261224221919-4a6220df63a5
+	github.com/xmhrnx/giode/autoupdate/controls/legacy v0.0.0-20261224222026-39c5c9ea667e
 	golang.org/x/sys v0.50.0
 )
 
